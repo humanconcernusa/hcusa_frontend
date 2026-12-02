@@ -25,6 +25,10 @@ import {
 } from "./child-sponsorship";
 import { contactDefaults, type ContactPageContent } from "./contact";
 import { donateFallbackDefaults, type DonateFallbackContent } from "./donate-fallback";
+import {
+  donationPolicyDefaults,
+  type DonationPolicyPageContent,
+} from "./donation-policy";
 import { floodReliefDefaults, type FloodReliefPageContent } from "./flood-relief";
 import { foodAidDefaults, type FoodAidPageContent } from "./food-aid";
 import { footerDefaults, type FooterContent } from "./footer";
@@ -121,6 +125,10 @@ export async function getPublishedOurTeam(): Promise<OurTeamPageContent> {
 
 export async function getPublishedPrivacy(): Promise<PrivacyPageContent> {
   return readPublished("privacy", privacyDefaults);
+}
+
+export async function getPublishedDonationPolicy(): Promise<DonationPolicyPageContent> {
+  return readPublished("donation-policy", donationPolicyDefaults);
 }
 
 export async function getPublishedReports(): Promise<ReportsPageContent> {
@@ -256,6 +264,7 @@ export const PAGE_KEYS = [
   "child-sponsorship",
   "contact",
   "donate-fallback",
+  "donation-policy",
   "flood-relief",
   "food-aid",
   "footer",

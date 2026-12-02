@@ -27,6 +27,10 @@ import {
 } from "@/components/our-team/our-team-sections";
 import { PolicyAccordion, PrivacyHero } from "@/components/privacy/privacy-sections";
 import {
+  DonationPolicyAccordion,
+  DonationPolicyHero,
+} from "@/components/donation-policy/donation-policy-sections";
+import {
   GlobalMap,
   ReportsHero,
   ReportsIntro,
@@ -51,6 +55,7 @@ import type { CareerPageContent } from "@/content/careers";
 import type { ContactPageContent } from "@/content/contact";
 import type { OurTeamPageContent } from "@/content/our-team";
 import type { PrivacyPageContent } from "@/content/privacy";
+import type { DonationPolicyPageContent } from "@/content/donation-policy";
 import type { ReportsPageContent } from "@/content/reports";
 import type { TravelPageContent } from "@/content/travel";
 import type { VolunteerPageContent } from "@/content/volunteer";
@@ -146,6 +151,24 @@ function PrivacyPreview({ content, chrome }: { content: PrivacyPageContent; chro
   );
 }
 
+function DonationPolicyPreview({
+  content,
+  chrome,
+}: {
+  content: DonationPolicyPageContent;
+  chrome: Chrome;
+}) {
+  return (
+    <Shell chrome={chrome} padTop={!content.visible.hero} quickDonate={false}>
+      {content.visible.hero ? <DonationPolicyHero content={content.hero} /> : null}
+      {content.visible.policy ? (
+        <DonationPolicyAccordion content={content.policy} />
+      ) : null}
+      {content.visible.ctaBand ? <CtaBand content={CTA_BAND} /> : null}
+    </Shell>
+  );
+}
+
 function ReportsPreview({ content, chrome }: { content: ReportsPageContent; chrome: Chrome }) {
   return (
     <Shell chrome={chrome} padTop={!content.visible.hero} quickDonate={false}>
@@ -230,6 +253,10 @@ export function InfoPreview({
       return <OurTeamPreview content={content as OurTeamPageContent} chrome={chrome} />;
     case "privacy":
       return <PrivacyPreview content={content as PrivacyPageContent} chrome={chrome} />;
+    case "donation-policy":
+      return (
+        <DonationPolicyPreview content={content as DonationPolicyPageContent} chrome={chrome} />
+      );
     case "reports":
       return <ReportsPreview content={content as ReportsPageContent} chrome={chrome} />;
     case "travel":

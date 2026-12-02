@@ -28,6 +28,7 @@ const NAV: NavItem[] = [
       { label: "Our Team", icon: "our-team", href: "/our-team" },
       { label: "Reports", icon: "reports", href: "/reports" },
       { label: "Privacy Policy", icon: "privacy-policy", href: "/privacy-policy" },
+      { label: "Donation Policy", icon: "donation-policy", href: "/donation-policy" },
     ],
   },
   {
